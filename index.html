@@ -1019,5 +1019,98 @@
     </footer>
 
     <script src="js/main.js"></script>
+
+<!-- Carousel JavaScript -->
+<script>
+(function() {
+    'use strict';
+
+    // Carousel configuration
+    const carousel = document.querySelector('.carousel-container');
+    if (!carousel) return;
+
+    const track = document.querySelector('.carousel-track');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.querySelector('.carousel-control.prev');
+    const nextBtn = document.querySelector('.carousel-control.next');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    const slideWidth = document.querySelector('.carousel-slide').offsetWidth;
+    const gap = parseInt(getComputedStyle(document.querySelector('.carousel-slide')).gap) || 0;
+
+    // Calculate total width to slide
+    const slideMargin = slideWidth + gap;
+    const maxTranslate = -(slideMargin * (totalSlides - 1));
+
+    // Function to go to specific slide
+    function goToSlide(n) {
+        currentSlide = Math.max(0, Math.min(n, totalSlides - 1));
+        const translateX = -currentSlide * slideMargin;
+        track.style.transform = `translateX(${translateX}px)`;
+
+        // Update dots
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+    }
+
+    // Function to next slide
+    function nextSlide() {
+        goToSlide(currentSlide + 1);
+    }
+
+    // Function to prev slide
+    function prevSlide() {
+        goToSlide(currentSlide - 1);
+    }
+
+    // Event listeners for navigation buttons
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+    }
+
+    // Event listeners for dots
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            goToSlide(index);
+        });
+    });
+
+    // Responsive: recalcular en resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            // Recalculate slide width on resize
+            // For simplicity, just go to first slide
+            goToSlide(0);
+        }, 250);
+    });
+
+    // Optional: auto-play every 5 seconds
+    // Uncomment below if you want auto-play
+    /*
+    let autoPlayInterval = setInterval(() => {
+        nextSlide();
+    }, 5000);
+
+    carousel.addEventListener('mouseenter', () => {
+        clearInterval(autoPlayInterval);
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+        autoPlayInterval = setInterval(() => {
+            nextSlide();
+        }, 5000);
+    });
+    */
+})();
+</script>
 </body>
 </html>
