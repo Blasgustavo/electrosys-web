@@ -924,11 +924,13 @@ body {
     aspect-ratio: 4/3;
     flex: 0 0 auto;
     position: relative;
+    text-align: center;
 }
 
 .carousel-slide img {
-    width: 100%;
-    height: 100%;
+    width: auto;
+    max-width: 90%;
+    height: auto;
     object-fit: cover;
     border-radius: var(--radius-lg);
     display: block;
@@ -938,6 +940,14 @@ body {
 
 .carousel-slide:hover img {
     transform: scale(1.02);
+}
+
+/* Centrar imágenes - el slide padre tiene text-align inherit */
+.carousel-slide {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Reducir a 1 card en móvil - imágenes más pequeñas */
