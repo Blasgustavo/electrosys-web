@@ -958,7 +958,7 @@ body {
 /* ===== Carousel Styles ===== */
 .carousel-container {
     position: relative;
-    max-width: 1200px;
+    max-width: 100%;
     margin: 0 auto;
 }
 
@@ -1012,11 +1012,14 @@ body {
 
 .carousel-slide img {
     width: 100%;
+    max-width: 300px;      /* LIMIT MAX WIDTH */
     height: auto;
     object-fit: cover;
     border-radius: var(--radius-lg);
     display: block;
+    margin: 0 auto;
     transition: transform var(--transition-base);
+    border: 2px solid var(--glass-border);
 }
 
 .carousel-slide:hover img {
@@ -1050,10 +1053,11 @@ body {
     background: var(--color-accent);
 }
 
-/* Reducir tamaño en móvil */
+/* Reducir tamaño en móvil - images más pequeñas */
 @media (max-width: 768px) {
     .carousel-slide img {
-        height: 200px;
+        max-width: 200px;    /* Smaller on mobile */
+        margin: 0 auto;
     }
     
     .carousel-dots {
