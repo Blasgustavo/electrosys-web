@@ -786,7 +786,7 @@ body {
 }
 
 .screenshot-card {
-    aspect-ratio: 16/10;
+    aspect-ratio: 4/3;
     background: var(--glass-bg);
     border: 2px dashed var(--glass-border);
     border-radius: var(--radius-xl);
@@ -802,6 +802,21 @@ body {
 .screenshot-card:hover {
     border-color: var(--color-secondary);
     background: rgba(59, 130, 246, 0.05);
+    transform: scale(1.02);
+}
+
+.screenshot-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.screenshot-card:hover a::after {
+    opacity: 1;
 }
 
 .screenshot-card img {
@@ -809,10 +824,18 @@ body {
     height: 100%;
     object-fit: cover;
     border-radius: calc(var(--radius-xl) - 4px);
+    transition: transform var(--transition-base);
+}
+
+.screenshot-card:hover img {
+    transform: scale(1.05);
 }
 
 .screenshot-card span {
     font-size: 0.9rem;
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
 }
 
 /* Proof Social - Metrics */
