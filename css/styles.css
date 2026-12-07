@@ -601,6 +601,76 @@ body {
     line-height: 1.6;
 }
 
+/* ===== Carousel Styles ===== */
+.carousel-container {
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+    z-index: 100;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    margin-top: -20px;
+}
+
+.carousel-control:hover {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: white;
+}
+
+.carousel-control.prev { left: var(--space-lg); }
+.carousel-control.next { right: var(--space-lg); }
+
+.carousel { overflow: hidden; position: relative; }
+
+.carousel-track { display: flex; transition: transform 0.4s ease; }
+
+.carousel-slide { min-width: 100%; flex-shrink: 0; }
+
+.carousel-slide img {
+    width: 100%;
+    max-width: 280px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    display: block;
+    margin: 0 auto;
+    transition: transform var(--transition-base);
+}
+
+.carousel-slide:hover img { transform: scale(1.02); }
+
+.carousel-dots { display: flex; justify-content: center; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+.carousel-dot { width: 8px; height: 8px; border: none; border-radius: var(--radius-full); background: var(--color-text-muted); cursor: pointer; transition: all var(--transition-base); padding: 0; }
+
+.carousel-dot.active { background: var(--color-secondary); transform: scale(1.25); }
+
+.carousel-dot:hover { background: var(--color-accent); }
+
+@media (max-width: 768px) {
+    .carousel-slide img { max-width: 150px; height: 120px; }
+    .carousel-dots { display: none; }
+    .carousel-control { width: 25px; height: 25px; }
+    .carousel-control.prev { left: var(--space-md); }
+    .carousel-control.next { right: var(--space-md); }
+}
+
 /* Screenshots Section */
 .landing-screenshots {
     background: linear-gradient(180deg, rgba(168, 85, 247, 0.05) 0%, transparent 100%);
@@ -668,6 +738,17 @@ body {
     position: relative;
     z-index: 10;
     pointer-events: none;
+}
+
+/* Reducir a 1 card en móvil */
+@media (max-width: 768px) {
+    .screenshots-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .screenshot-card {
+        aspect-ratio: 3/2;
+    }
 }
 
 /* Contact Section */
