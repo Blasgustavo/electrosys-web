@@ -921,8 +921,9 @@ body {
 }
 
 .carousel-slide {
-    aspect-ratio: 16/10;
+    aspect-ratio: 4/3;
     flex: 0 0 auto;
+    position: relative;
 }
 
 .carousel-slide img {
@@ -930,6 +931,8 @@ body {
     height: 100%;
     object-fit: cover;
     border-radius: var(--radius-lg);
+    display: block;
+    margin: 0 auto;
     transition: transform var(--transition-base);
 }
 
@@ -937,7 +940,7 @@ body {
     transform: scale(1.02);
 }
 
-/* Reducir a 1 card en móvil */
+/* Reducir a 1 card en móvil - imágenes más pequeñas */
 @media (max-width: 768px) {
     .carousel-slide-inner {
         gap: var(--space-md);
@@ -945,6 +948,10 @@ body {
     
     .carousel-slide {
         aspect-ratio: 3/2;
+    }
+    
+    .carousel-slide img {
+        border-radius: var(--radius-md);
     }
     
     .carousel-dots {
