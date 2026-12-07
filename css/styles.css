@@ -645,12 +645,13 @@ body {
 .carousel-slide img {
     width: 100%;
     max-width: 280px;
-    height: 200px;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     border-radius: var(--radius-lg);
     display: block;
     margin: 0 auto;
     transition: transform var(--transition-base);
+    border: 1px solid var(--glass-border);
 }
 
 .carousel-slide:hover img { transform: scale(1.02); }
@@ -664,7 +665,7 @@ body {
 .carousel-dot:hover { background: var(--color-accent); }
 
 @media (max-width: 768px) {
-    .carousel-slide img { max-width: 150px; height: 120px; }
+    .carousel-slide img { max-width: 150px; }
     .carousel-dots { display: none; }
     .carousel-control { width: 25px; height: 25px; }
     .carousel-control.prev { left: var(--space-md); }
