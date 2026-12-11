@@ -170,6 +170,14 @@ p { margin: 0; }
   background: var(--bg-soft);
 }
 .section--dark {
+  /* Aplica el sistema de tokens dark dentro de la sección */
+  --bg: var(--ink-900);
+  --bg-soft: var(--ink-800);
+  --bg-card: rgba(30, 41, 59, 0.62);
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --border: rgba(148, 163, 184, 0.22);
+  --shadow-md: 0 18px 50px rgba(0, 0, 0, 0.45);
   background: var(--bg);
   color: var(--text);
 }

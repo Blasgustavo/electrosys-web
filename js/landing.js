@@ -50,7 +50,7 @@ function initCounters() {
 
   const animate = (el) => {
     const original = el.textContent;
-    const match = /^([+\-]?)(\d+)(.*)$/.exec(original.trim());
+    const match = /^([+\-−]?)(\d+)(.*)$/.exec(original.trim());
     const target = Math.abs(Number(el.dataset.count));
 
     if (reduced || !Number.isFinite(target)) {

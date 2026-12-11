@@ -14,7 +14,7 @@
   <meta property="og:title" content="ElectroSys — Operaciones de campo bajo control">
   <meta property="og:description" content="ElectroSys digitaliza planificación, trabajo de campo, evidencias y reportes. Menos administración, más margen. Calcula tu ahorro.">
   <meta property="og:url" content="https://Blasgustavo.github.io/electrosys-web/">
-  <meta property="og:image" content="assets/presentation/opt/4-1600.webp">
+  <meta property="og:image" content="https://Blasgustavo.github.io/electrosys-web/assets/presentation/opt/4-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fonts -->
@@ -27,6 +27,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/tokens.css">
+  <link rel="preload" as="image" type="image/avif" href="assets/presentation/opt/1-800.avif" imagesrcset="assets/presentation/opt/1-800.avif 800w, assets/presentation/opt/1-1600.avif 1600w" imagesizes="(max-width: 1024px) 100vw, 52vw">
   <link rel="stylesheet" href="css/landing.css">
 
   <!-- Structured data -->
@@ -82,7 +83,7 @@
             <a class="btn-money" href="#roi">Calcular mi ahorro</a>
             <a class="btn-ghost" href="#pilares">Ver la plataforma</a>
           </div>
-          <ul class="kpi-chips" aria-label="Indicadores ilustrativos">
+          <ul class="kpi-chips">
             <li class="kpi-chip">
               <span class="kpi-chip__value" data-count="-32">−32%</span>
               <span class="kpi-chip__label">tiempo administrativo</span>
@@ -253,6 +254,7 @@
               <span class="field__label">Costo por hora (S/)</span>
               <input type="number" name="costoHora" value="18" min="0" inputmode="numeric">
             </label>
+            <button type="submit" class="sr-only">Actualizar cálculo</button>
           </form>
 
           <div class="roi__output" aria-live="polite">
@@ -361,7 +363,7 @@
               </picture>
             </div>
           </div>
-          <div class="carousel-dots" role="tablist" aria-label="Seleccionar pantalla">
+          <div class="carousel-dots" role="group" aria-label="Seleccionar pantalla">
             <button class="carousel-dot active" type="button" data-slide="0" aria-label="Pantalla 1"></button>
             <button class="carousel-dot" type="button" data-slide="1" aria-label="Pantalla 2"></button>
             <button class="carousel-dot" type="button" data-slide="2" aria-label="Pantalla 3"></button>
