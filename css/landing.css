@@ -100,9 +100,48 @@ p { margin: 0; }
   color: var(--electric);
 }
 
+/* Botón Google Play */
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75em 1.35em;
+  border-radius: 999px;
+  background: #0b1220;
+  color: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.btn-store svg { color: var(--electric); flex: 0 0 auto; }
+.btn-store:hover {
+  transform: translateY(-2px);
+  border-color: var(--electric);
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.22);
+}
+.store-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--space-3);
+}
+.store-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .btn-primary:focus-visible,
 .btn-money:focus-visible,
 .btn-ghost:focus-visible,
+.btn-store:focus-visible,
 .site-nav__links a:focus-visible,
 .brand:focus-visible,
 .faq-question:focus-visible,
@@ -1020,7 +1059,8 @@ p { margin: 0; }
   .hero { padding-block: 2.5rem 3rem; }
   .hero__actions { flex-direction: column; align-items: stretch; }
   .hero__actions .btn-money,
-  .hero__actions .btn-ghost { width: 100%; }
+  .hero__actions .btn-ghost,
+  .hero__actions .btn-store { width: 100%; }
   .kpi-chips { gap: 0.5rem; }
   .kpi-chip { flex: 1 1 30%; padding: 0.6rem 0.7rem; }
 
