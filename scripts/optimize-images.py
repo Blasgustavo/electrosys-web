@@ -15,7 +15,7 @@ def export(src: Path, out_dir: Path, widths=(800, 1600)):
         resized.save(out_dir / f"{base}-{w}.webp", "WEBP", quality=78, method=6)
         resized.save(out_dir / f"{base}-{w}.avif", "AVIF", quality=55)
 
-for p in sorted(PRES.glob("*.jpg")):
+for p in sorted(list(PRES.glob("*.jpg")) + list(PRES.glob("*.png"))):
     export(p, PRES / "opt")
 for p in sorted(MOVIL.glob("*.jpg")):
     export(p, MOVIL / "opt", widths=(600, 1000))
