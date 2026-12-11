@@ -236,15 +236,16 @@ function initCarousel() {
   let step = 0;
 
   const measure = () => {
-    const first = slides[0];
-    const width = first ? first.getBoundingClientRect().width : 0;
-    const styles = getComputedStyle(track);
-    const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
-    step = width + gap;
+    if (slides.length > 1) {
+      step = slides[1].offsetLeft - slides[0].offsetLeft;
+    } else {
+      step = slides[0] ? slides[0].offsetWidth : 0;
+    }
+    if (!step || Number.isNaN(step)) step = slides[0] ? slides[0].offsetWidth : 1;
   };
 
   const apply = () => {
-    track.style.transform = 'translateX(' + -index * step + 'px)';
+    track.style.transform = 'translateX(' + (-index * step) + 'px)';
     dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
   };
 

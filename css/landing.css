@@ -546,21 +546,26 @@ p { margin: 0; }
 
 /* ---------- Carousel ---------- */
 .carousel-container {
+  --slide-w: clamp(230px, 26vw, 290px);
   position: relative;
   max-width: 1000px;
   margin-inline: auto;
 }
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  padding-block: 0.25rem;
+}
 .carousel-track {
   display: flex;
   gap: clamp(1rem, 2.5vw, 1.75rem);
-  overflow: hidden;
-  scroll-snap-type: x mandatory;
-  padding-block: 0.5rem;
+  padding-inline: calc((100% - var(--slide-w)) / 2);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .carousel-slide {
   flex: 0 0 auto;
-  width: clamp(230px, 26vw, 290px);
-  max-width: 78vw;
+  width: var(--slide-w);
   scroll-snap-align: center;
 }
 .carousel-slide img {
@@ -1022,7 +1027,7 @@ p { margin: 0; }
   .roi__stats { grid-template-columns: 1fr; }
   .card__figure { font-size: 1.6rem; }
 
-  .carousel-slide { width: 74vw; }
+  .carousel-container { --slide-w: min(74vw, 290px); }
   .lightbox-prev { left: 8px; }
   .lightbox-next { right: 8px; }
   .lightbox-close { top: 12px; right: 12px; }
