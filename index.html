@@ -1,1339 +1,605 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ElectroSys - Gestión Integral de Operaciones de Campo. Controla cuadrillas, tareas y recursos en tiempo real.">
-    <meta name="theme-color" content="#0f172a">
-    <meta name="robots" content="index, follow">
-    <title>ElectroSys - Gestión Integral de Operaciones de Campo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="assets/logo.png">
-    <link rel="stylesheet" href="css/styles.css">
-    <style>
-        /* ===================================
-           Landing Page Specific Styles
-           =================================== */
-
-        /* Background Gradient Effect */
-        .landing-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-            background-image: url('assets/background.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        .landing-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.70) 100%),
-                radial-gradient(ellipse at 30% 70%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 30%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
-        }
-
-        /* Navigation Cards - Top Bar */
-        .nav-cards {
-            display: flex;
-            justify-content: center;
-            gap: var(--space-md);
-            padding: var(--space-lg) 0;
-            margin-bottom: var(--space-xl);
-        }
-
-        .nav-card {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            padding: var(--space-sm) var(--space-lg);
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-xl);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            text-decoration: none;
-            color: var(--color-text-secondary);
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all var(--transition-base);
-        }
-
-        .nav-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.2);
-            color: var(--color-text-primary);
-        }
-
-        .nav-card--privacy:hover { border-color: var(--color-privacy); color: var(--color-privacy); }
-        .nav-card--docs:hover { border-color: var(--color-docs); color: var(--color-docs); }
-        .nav-card--other:hover { border-color: var(--color-other); color: var(--color-other); }
-
-        .nav-card svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Hero Section */
-        .hero-landing {
-            text-align: center;
-            padding: var(--space-2xl) 0 4rem;
-        }
-
-        .hero-logo {
-            margin-bottom: var(--space-xl);
-        }
-
-        .hero-logo img {
-            width: 100px;
-            height: 100px;
-            animation: pulse 3s ease-in-out infinite;
-        }
-
-        .hero-title {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 50%, var(--color-secondary) 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: var(--space-md);
-            letter-spacing: -0.03em;
-            animation: gradientShift 5s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% center; }
-            50% { background-position: 100% center; }
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.25rem, 3vw, 1.75rem);
-            font-weight: 600;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-lg);
-            letter-spacing: -0.01em;
-        }
-
-        .hero-description {
-            font-size: 1.125rem;
-            color: var(--color-text-secondary);
-            max-width: 650px;
-            margin: 0 auto var(--space-2xl);
-            line-height: 1.7;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: var(--space-md);
-            flex-wrap: wrap;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-sm);
-            padding: var(--space-md) var(--space-xl);
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: var(--radius-xl);
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: all var(--transition-base);
-            min-width: 180px;
-        }
-
-        .btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .btn--primary {
-            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
-            color: white;
-            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-        }
-
-        .btn--primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px rgba(59, 130, 246, 0.5);
-        }
-
-        .btn--secondary {
-            background: transparent;
-            color: var(--color-text-primary);
-            border: 2px solid var(--glass-border);
-        }
-
-        .btn--secondary:hover {
-            border-color: var(--color-secondary);
-            background: rgba(59, 130, 246, 0.1);
-        }
-
-        .btn--whatsapp {
-            background: #22c55e;
-            color: white;
-            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
-            min-width: 280px;
-            padding: var(--space-lg) var(--space-xl);
-            font-size: 1.125rem;
-        }
-
-        .btn--whatsapp:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px rgba(34, 197, 94, 0.5);
-            background: #16a34a;
-        }
-
-        /* Section Common Styles */
-        .section {
-            padding: var(--space-2xl) 0;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: var(--space-2xl);
-        }
-
-        .section-title {
-            font-size: clamp(1.75rem, 5vw, 2.5rem);
-            font-weight: 700;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-md);
-        }
-
-        .section-subtitle {
-            font-size: 1.125rem;
-            color: var(--color-text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* About Section */
-        .about-section {
-            padding: var(--space-2xl) 0;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto var(--space-2xl);
-            text-align: center;
-        }
-
-        .about-content p {
-            font-size: 1.0625rem;
-            color: var(--color-text-secondary);
-            line-height: 1.8;
-            margin-bottom: var(--space-lg);
-        }
-
-        .about-content p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Benefits Grid */
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: var(--space-lg);
-        }
-
-        .benefit-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-2xl);
-            padding: var(--space-xl);
-            text-align: center;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: all var(--transition-base);
-        }
-
-        .benefit-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: var(--shadow-card-hover);
-        }
-
-        .benefit-icon {
-            width: 64px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-lg);
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
-            border-radius: var(--radius-xl);
-            color: var(--color-secondary);
-        }
-
-        .benefit-icon svg {
-            width: 32px;
-            height: 32px;
-        }
-
-        .benefit-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-sm);
-        }
-
-        .benefit-description {
-            font-size: 0.875rem;
-            color: var(--color-text-secondary);
-            line-height: 1.6;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: var(--space-lg);
-        }
-
-        .feature-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-2xl);
-            padding: var(--space-xl);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: all var(--transition-base);
-            display: flex;
-            gap: var(--space-lg);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: var(--shadow-card-hover);
-        }
-
-        .feature-icon {
-            flex-shrink: 0;
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(168, 85, 247, 0.1) 100%);
-            border-radius: var(--radius-lg);
-            color: var(--color-secondary);
-        }
-
-        .feature-icon svg {
-            width: 28px;
-            height: 28px;
-        }
-
-        .feature-content {
-            flex: 1;
-        }
-
-        .feature-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-xs);
-        }
-
-        .feature-description {
-            font-size: 0.875rem;
-            color: var(--color-text-secondary);
-            line-height: 1.6;
-        }
-
-        /* Screenshots Section */
-        .screenshots-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: var(--space-lg);
-        }
-
-        .screenshot-card {
-            aspect-ratio: 16 / 10;
-            background: var(--glass-bg);
-            border: 2px dashed var(--glass-border);
-            border-radius: var(--radius-2xl);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-md);
-            color: var(--color-text-secondary);
-            transition: all var(--transition-base);
-        }
-
-        .screenshot-card:hover {
-            border-color: var(--color-secondary);
-            background: rgba(59, 130, 246, 0.05);
-        }
-
-        .screenshot-card svg {
-            width: 48px;
-            height: 48px;
-            opacity: 0.5;
-        }
-
-        .screenshot-card span {
-            font-size: 0.875rem;
-            opacity: 0.7;
-        }
-
-        /* Contact Section */
-        .contact-section {
-            background: linear-gradient(180deg, transparent 0%, rgba(59, 130, 246, 0.05) 100%);
-        }
-
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-md);
-            margin: var(--space-2xl) 0;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-md);
-            color: var(--color-text-secondary);
-            font-size: 1rem;
-        }
-
-        .contact-item svg {
-            width: 24px;
-            height: 24px;
-            color: var(--color-secondary);
-        }
-
-        .contact-item a {
-            color: var(--color-text-primary);
-            text-decoration: none;
-            transition: color var(--transition-fast);
-        }
-
-        .contact-item a:hover {
-            color: var(--color-secondary);
-        }
-
-        /* Footer */
-        .footer-landing {
-            border-top: 1px solid var(--glass-border);
-            padding: var(--space-xl) 0;
-            margin-top: var(--space-2xl);
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: var(--space-md);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: var(--space-lg);
-        }
-
-        .footer-links a {
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            transition: color var(--transition-fast);
-        }
-
-        .footer-links a:hover {
-            color: var(--color-secondary);
-        }
-
-        .footer-copyright {
-            color: var(--color-text-secondary);
-            font-size: 0.875rem;
-        }
-
-        /* Divider */
-        .section-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
-            margin: var(--space-2xl) 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-cards {
-                flex-wrap: wrap;
-            }
-
-            .hero-landing {
-                padding: var(--space-xl) 0 3rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .feature-card {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .benefits-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .screenshots-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroSys — Operaciones de campo bajo control</title>
+  <meta name="description" content="ElectroSys digitaliza planificación, trabajo de campo, evidencias y reportes. Menos administración, más margen. Calcula tu ahorro.">
+  <meta name="theme-color" content="#0A0F1E">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://Blasgustavo.github.io/electrosys-web/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ElectroSys — Operaciones de campo bajo control">
+  <meta property="og:description" content="ElectroSys digitaliza planificación, trabajo de campo, evidencias y reportes. Menos administración, más margen. Calcula tu ahorro.">
+  <meta property="og:url" content="https://Blasgustavo.github.io/electrosys-web/">
+  <meta property="og:image" content="https://Blasgustavo.github.io/electrosys-web/assets/presentation/opt/4-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/logo-192.png">
+  <link rel="apple-touch-icon" href="assets/logo-192.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="preload" as="image" type="image/avif" href="assets/presentation/opt/1-800.avif" imagesrcset="assets/presentation/opt/1-800.avif 800w, assets/presentation/opt/1-1600.avif 1600w" imagesizes="(max-width: 1024px) 100vw, 52vw">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ElectroSys",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Android",
+    "description": "Plataforma de gestión de operaciones de campo: planificación, trabajo de campo, evidencias digitales y reportes.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "PEN"
+    }
+  }
+  </script>
 </head>
 <body>
-    <!-- Background Effect -->
-    <div class="landing-bg"></div>
 
-    <!-- Navigation Cards -->
-    <nav class="container">
-        <div class="nav-cards">
-            <a href="privacy.html" class="nav-card nav-card--privacy">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    <path d="m9 12 2 2 4-4"/>
-                </svg>
-                Privacidad
-            </a>
-            <a href="docs.html" class="nav-card nav-card--docs">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                    <line x1="16" y1="13" x2="8" y2="13"/>
-                    <line x1="16" y1="17" x2="8" y2="17"/>
-                </svg>
-                Documentación
-            </a>
-            <a href="other.html" class="nav-card nav-card--other">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 16v-4"/>
-                    <path d="M12 8h.01"/>
-                </svg>
-                Otros
-            </a>
-        </div>
-    </nav>
-
-    <main class="container">
-        <!-- HERO SECTION -->
-        <section class="hero-landing">
-            <div class="hero-logo">
-                <img src="assets/logo.png" alt="ElectroSys Logo" width="100" height="100">
-            </div>
-            <h1 class="hero-title">ElectroSys: Digitaliza la gestión de cuadrillas, órdenes de trabajo y recursos de campo desde una sola plataforma</h1>
-            <p class="hero-subtitle">Gestión Integral de Operaciones de Campo</p>
-            <p class="hero-description">
-                Más de 5,000 tareas gestionadas y 20 técnicos activos confían en ElectroSys para optimizar sus operaciones de campo. Nuestra plataforma combina tecnología híbrida con una experiencia intuitiva para reducir tiempos administrativos en un 30%.
-            </p>
-            <div class="hero-buttons">
-                <a href="#contacto" class="btn btn--primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-                    </svg>
-                    Agendar una demostración
-                </a>
-                <a href="#" class="btn btn--secondary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polygon points="10 8 16 12 10 16 10 8"/>
-                    </svg>
-                    Solicitar acceso de prueba
-                </a>
-                <a href="#" class="btn btn--whatsapp">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Escríbenos por WhatsApp
-                </a>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- SOBRE EL SISTEMA -->
-        <section class="about-section" id="sobre">
-            <div class="section-header">
-                <h2 class="section-title">¿Qué es ElectroSys?</h2>
-            </div>
-            <div class="about-content">
-                <p>
-                    ElectroSys es una plataforma integral de gestión de operaciones de campo diseñada específicamente 
-                    para empresas de servicios eléctricos. Nuestro sistema permite coordinar equipos de trabajo, 
-                    planificar tareas y monitorear operaciones en tiempo real desde cualquier ubicación.
-                </p>
-                <p>
-                    Con una arquitectura moderna basada en tecnología híbrida, ElectroSys ofrece una experiencia 
-                    fluida tanto en escritorio como en dispositivos móviles. La sincronización offline garantiza 
-                    que tus técnicos puedan trabajar sin interrupciones incluso en zonas con poca conectividad.
-                </p>
-                <p>
-                    Diseñado para escalar con tu negocio, ElectroSys proporciona las herramientas necesarias 
-                    para aumentar la eficiencia operativa, reducir costos y mejorar la calidad del servicio 
-                    que ofreces a tus clientes.
-                </p>
-            </div>
-
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Eficiencia Operativa</h3>
-                    <p class="benefit-description">Optimiza recursos y reduce tiempos muertos con planificación inteligente</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polyline points="12 6 12 12 16 14"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Control en Tiempo Real</h3>
-                    <p class="benefit-description">Monitorea operaciones y toma decisiones informadas al instante</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="1" x2="12" y2="23"/>
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Reducción de Costos</h3>
-                    <p class="benefit-description">Minimiza gastos operativos y optimiza el uso de recursos disponibles</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 20V10"/>
-                            <path d="M18 20V4"/>
-                            <path d="M6 20v-4"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Productividad Mejorada</h3>
-                    <p class="benefit-description">Potencia el rendimiento de tu equipo con herramientas intuitivas</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- PRUEBA SOCIAL -->
-        <section class="section" id="prueba-social">
-            <div class="section-header">
-                <h2 class="section-title">Confíado por las mejores empresas</h2>
-                <p class="section-subtitle">Resultados comprobados en operaciones de campo</p>
-            </div>
-
-            <div class="landing-about">
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>ElectroSys es utilizado por empresas líderes en servicios eléctricos y operaciones de campo en toda la región.</p>
-                    </div>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-number">+5,000</div>
-                            <div class="metric-label">Tareas gestionadas</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-number">+20</div>
-                            <div class="metric-label">Técnicos activos</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-number">30%</div>
-                            <div class="metric-label">Reducción administrativa</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-number">95%</div>
-                            <div class="metric-label">Satisfacción del cliente</div>
-                        </div>
-                    </div>
-                    <blockquote>
-                        <p>"ElectroSys transformó completamente nuestra operación de campo. Pasamos de días de coordinación a horas de planificación optimizada."</p>
-                        <cite>— Gerente de Operaciones, Empresa Eléctrica del Sur</cite>
-                    </blockquote>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- CARACTERÍSTICAS -->
-        <section class="section" id="caracteristicas">
-            <div class="section-header">
-                <h2 class="section-title">Características Principales</h2>
-                <p class="section-subtitle">Herramientas completas para gestionar cada aspecto de tus operaciones de campo</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Gestión de Cuadrillas</h3>
-                        <p class="feature-description">Asigna y controla equipos de trabajo de manera eficiente. Organiza miembros, asigna roles y sigue su rendimiento.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="16" y1="2" x2="16" y2="6"/>
-                            <line x1="8" y1="2" x2="8" y2="6"/>
-                            <line x1="3" y1="10" x2="21" y2="10"/>
-                            <path d="M8 14h.01"/>
-                            <path d="M12 14h.01"/>
-                            <path d="M16 14h.01"/>
-                            <path d="M8 18h.01"/>
-                            <path d="M12 18h.01"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Planificación de Tareas</h3>
-                        <p class="feature-description">Organiza y programa operaciones con calendarios visuales. Define prioridades, vencimientos y dependencias.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Seguimiento GPS</h3>
-                        <p class="feature-description">Monitoreo en tiempo real de ubicaciones. Visualiza tu flota y optimiza rutas de desplazamiento.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
-                            <path d="M22 12A10 10 0 0 0 12 2v10z"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Reportes y Analytics</h3>
-                        <p class="feature-description">Dashboard con métricas detalladas. Genera informes de rendimiento, productividad y costos.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                            <line x1="12" y1="18" x2="12.01" y2="18"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">App Móvil</h3>
-                        <p class="feature-description">Tecnología híbrida para campo. Interfaz optimizada para técnicos en movimiento.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2v4"/>
-                            <path d="m16.24 7.76 2.83-2.83"/>
-                            <path d="M22 12h-4"/>
-                            <path d="m16.24 16.24 2.83 2.83"/>
-                            <path d="M12 22v-4"/>
-                            <path d="m7.76 16.24-2.83 2.83"/>
-                            <path d="M2 12h4"/>
-                            <path d="m7.76 7.76-2.83-2.83"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Sincronización Offline</h3>
-                        <p class="feature-description">Funciona sin internet. Los técnicos registran datos que se sincronizan cuando hay conectividad.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- PRODUCTO EN FUNCIONAMIENTO -->
-        <section class="section" id="en-funcionamiento">
-            <div class="section-header">
-                <h2 class="section-title">ElectroSys en funcionamiento</h2>
-                <p class="section-subtitle">Ve la plataforma en acción antes de solicitar una demo</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Mapa en Tiempo Real</h3>
-                        <p class="feature-description">Visualiza la ubicación de todos tus técnicos en el mapa. Rastrea desplazamientos y optimiza rutas de forma inmediata.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="16" y1="2" x2="16" y2="6"/>
-                            <line x1="8" y1="2" x2="8" y2="6"/>
-                            <line x1="3" y1="10" x2="21" y2="10"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Órdenes de Trabajo</h3>
-                        <p class="feature-description">Crea, asigna y sigue el estado de órdenes de trabajo desde la creación hasta la finalización. Historial completo incluido.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            <path d="m9 12 2 2 4-4"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Dashboard Ejecutivo</h3>
-                        <p class="feature-description">Métricas clave en un vistazo: productividad, costos, tiempos de respuesta y KPIs operativos con gráficos en tiempo real.</p>
-                    </div>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Reportes Automatizados</h3>
-                        <p class="feature-description">Genera informes de rendimiento, productividad y costos con un solo programa. Exporta a formato PDF o CSV para presentaciones.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- CAPTURAS -->
-        <section class="section" id="capturas">
-            <div class="section-header">
-                <h2 class="section-title">Capturas del Sistema</h2>
-                <p class="section-subtitle">Desliza entre las pantallas de la app</p>
-            </div>
-
-            <div class="carousel-container">
-                <button class="carousel-control prev" aria-label="Anterior">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                </button>
-                <button class="carousel-control next" aria-label="Siguiente">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                </button>
-                <div class="carousel">
-                    <div class="carousel-track">
-                        <div class="carousel-slide">
-                            <a href="assets/movil/1.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/1.jpg" alt="Dashboard principal" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/2.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/2.jpg" alt="Gestión de cuadrillas" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/3.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/3.jpg" alt="Mapa GPS con técnicos" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/4.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/4.jpg" alt="Asignación de tareas" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/5.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/5.jpg" alt="Reportes y analytics" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/6.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/6.jpg" alt="Sincronización offline" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/7.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/7.jpg" alt="Perfil de técnico" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/8.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/8.jpg" alt="Configuración de aplicación" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="carousel-slide">
-                            <a href="assets/movil/9.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/movil/9.jpg" alt="Notificaciones" loading="lazy">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-dots">
-                    <button class="carousel-dot active" data-slide="0"></button>
-                    <button class="carousel-dot" data-slide="1"></button>
-                    <button class="carousel-dot" data-slide="2"></button>
-                    <button class="carousel-dot" data-slide="3"></button>
-                    <button class="carousel-dot" data-slide="4"></button>
-                    <button class="carousel-dot" data-slide="5"></button>
-                    <button class="carousel-dot" data-slide="6"></button>
-                    <button class="carousel-dot" data-slide="7"></button>
-                    <button class="carousel-dot" data-slide="8"></button>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- CONTACTO -->
-        <section class="section contact-section" id="contacto">
-            <div class="section-header">
-                <h2 class="section-title">Contáctanos</h2>
-                <p class="section-subtitle">¿Listo para transformar tu operación de campo?</p>
-            </div>
-
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                        </svg>
-                        <a href="https://wa.me/51957149996" target="_blank">+51 957 149 996</a>
-                    </div>
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                        <a href="mailto:blasgn24@gmail.com">blasgn24@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                        <span>Juliaca, Puno, Perú</span>
-                    </div>
-                </div>
-
-                <a href="https://wa.me/51957149996" target="_blank" class="btn btn--whatsapp">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Escríbenos por WhatsApp
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer-landing">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-links">
-                    <a href="privacy.html">Privacidad</a>
-                    <a href="docs.html">Documentación</a>
-                    <a href="other.html">Otros</a>
-                </div>
-                <p class="footer-copyright">© 2026 ElectroSys. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
-
-<!-- Carousel JavaScript -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const carousel = document.querySelector('.carousel');
-    const track = document.querySelector('.carousel-track');
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.carousel-dot');
-    const prevBtn = document.querySelector('.carousel-control.prev');
-    const nextBtn = document.querySelector('.carousel-control.next');
-    
-    let currentSlide = 0;
-    const totalSlides = slides.length;
-    
-    // Calculate slide width including gap
-    const firstSlide = slides[0];
-    const slideMargin = firstSlide.offsetWidth;
-    
-    function goToSlide(n) {
-        currentSlide = Math.max(0, Math.min(n, totalSlides - 1));
-        const translateX = -currentSlide * slideMargin;
-        track.style.transform = `translateX(${translateX}px)`;
-        
-        // Update dots
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentSlide);
-        });
-    }
-    
-    function nextSlide() {
-        goToSlide(currentSlide + 1);
-    }
-    
-    function prevSlide() {
-        goToSlide(currentSlide - 1);
-    }
-    
-    // Event listeners
-    if (prevBtn) {
-        prevBtn.addEventListener('click', prevSlide);
-    }
-    
-    if (nextBtn) {
-        nextBtn.addEventListener('click', nextSlide);
-    }
-    
-    // Dot click handlers
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            goToSlide(index);
-        });
-    });
-    
-    // Auto-play every 5 seconds
-    let autoPlay = setInterval(() => {
-        nextSlide();
-    }, 5000);
-    
-    // Pause on hover
-    carousel.addEventListener('mouseenter', () => {
-        clearInterval(autoPlay);
-    });
-    
-    // Resume auto-play on mouse leave
-    carousel.addEventListener('mouseleave', () => {
-        autoPlay = setInterval(() => {
-            nextSlide();
-        }, 5000);
-    });
-}
-
-// --- SWIPE TOUCH GESTURES ---
-let isDown = false;
-let startX = 0;
-let scrollLeft = track.scrollLeft;
-
-// Mouse events (desktop)
-track.addEventListener('mousedown', (e) => {
-    isDown = true;
-    startX = e.pageX - track.offsetLeft;
-    scrollLeft = track.scrollLeft;
-});
-
-track.addEventListener('mouseleave', () => {
-    isDown = false;
-});
-
-track.addEventListener('mouseup', () => {
-    isDown = false;
-});
-
-track.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - track.offsetLeft;
-    const walk = (x - startX) * 2; // scroll speed
-    track.scrollLeft = scrollLeft - walk;
-});
-
-// Touch events (mobile)
-track.addEventListener('touchstart', (e) => {
-    isDown = true;
-    startX = e.touches[0].pageX - track.offsetLeft;
-    scrollLeft = track.scrollLeft;
-});
-
-track.addEventListener('touchend', () => {
-    isDown = false;
-});
-
-track.addEventListener('touchmove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.touches[0].pageX - track.offsetLeft;
-    const walk = (x - startX) * 2; // scroll speed
-    track.scrollLeft = scrollLeft - walk;
-});
-</script>
-
-<!-- Carousel JavaScript -->
-<script>
-(function() {
-    'use strict';
-
-    // Carousel configuration
-    const carousel = document.querySelector('.carousel-container');
-    if (!carousel) return;
-
-    const track = document.querySelector('.carousel-track');
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.carousel-dot');
-    const prevBtn = document.querySelector('.carousel-control.prev');
-    const nextBtn = document.querySelector('.carousel-control.next');
-
-    let currentSlide = 0;
-    const totalSlides = slides.length;
-    const slideWidth = document.querySelector('.carousel-slide').offsetWidth;
-    const gap = parseInt(getComputedStyle(document.querySelector('.carousel-slide')).gap) || 0;
-
-    // Calculate total width to slide
-    const slideMargin = slideWidth + gap;
-    const maxTranslate = -(slideMargin * (totalSlides - 1));
-
-    // Function to go to specific slide
-    function goToSlide(n) {
-        currentSlide = Math.max(0, Math.min(n, totalSlides - 1));
-        const translateX = -currentSlide * slideMargin;
-        track.style.transform = `translateX(${translateX}px)`;
-
-        // Update dots
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentSlide);
-        });
-    }
-
-    // Function to next slide
-    function nextSlide() {
-        goToSlide(currentSlide + 1);
-    }
-
-    // Function to prev slide
-    function prevSlide() {
-        goToSlide(currentSlide - 1);
-    }
-
-    // Event listeners for navigation buttons
-    if (prevBtn) {
-        prevBtn.addEventListener('click', prevSlide);
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', nextSlide);
-    }
-
-    // Event listeners for dots
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            goToSlide(index);
-        });
-    });
-
-    // Responsive: recalcular en resize
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            // Recalculate slide width on resize
-            // For simplicity, just go to first slide
-            goToSlide(0);
-        }, 250);
-    });
-
-    // Optional: auto-play every 5 seconds
-    // Uncomment below if you want auto-play
-    /*
-    let autoPlayInterval = setInterval(() => {
-        nextSlide();
-    }, 5000);
-
-    carousel.addEventListener('mouseenter', () => {
-        clearInterval(autoPlayInterval);
-    });
-
-    carousel.addEventListener('mouseleave', () => {
-        autoPlayInterval = setInterval(() => {
-            nextSlide();
-        }, 5000);
-    });
-    */
-})();
-</script>
-
-<!-- Lightbox Modal -->
-<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
-    <button class="lightbox-close" aria-label="Cerrar">&times;</button>
-    <button class="lightbox-nav lightbox-prev" aria-label="Imagen anterior">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 18l-6-6 6-6"/>
-        </svg>
-    </button>
-    <button class="lightbox-nav lightbox-next" aria-label="Imagen siguiente">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18l6-6-6-6"/>
-        </svg>
-    </button>
-    <div class="lightbox-content">
-        <img id="lightbox-img" src="" alt="">
-        <p id="lightbox-caption" class="lightbox-caption"></p>
+  <!-- ============ NAV ============ -->
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="brand" href="#top" aria-label="ElectroSys — inicio">
+        <img src="assets/logo-192.png" alt="" width="36" height="36" class="brand__logo">
+        <span class="brand__name">ElectroSys</span>
+      </a>
+      <nav class="site-nav__links" aria-label="Navegación principal">
+        <a href="#pilares">Pilares</a>
+        <a href="#roi">Ahorro</a>
+        <a href="#producto">Producto</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn-primary site-nav__cta" href="https://wa.me/51957149996?text=Hola%2C%20quiero%20una%20demo%20de%20ElectroSys" target="_blank" rel="noopener">Agendar demo</a>
     </div>
-</div>
+  </header>
 
-<!-- Lightbox JavaScript -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const closeBtn = document.querySelector('.lightbox-close');
-    const prevBtn = document.querySelector('.lightbox-prev');
-    const nextBtn = document.querySelector('.lightbox-next');
-    
-    const carouselImages = document.querySelectorAll('.carousel-slide img');
-    let currentImageIndex = 0;
-    
-    // Array con todas las imágenes
-    const imagesArray = Array.from(carouselImages).map(img => ({
-        src: img.src,
-        alt: img.alt
-    }));
-    
-    // Abrir lightbox al hacer click en una imagen del carrusel
-    carouselImages.forEach((img, index) => {
-        img.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            currentImageIndex = index;
-            openLightbox(index);
-        });
-    });
-    
-    // Prevenir que los links del carrusel abran en nueva pestaña
-    document.querySelectorAll('.carousel-slide a').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-        });
-    });
-    
-    function openLightbox(index) {
-        const img = imagesArray[index];
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-    
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-    
-    function showPrevImage() {
-        currentImageIndex = (currentImageIndex - 1 + imagesArray.length) % imagesArray.length;
-        openLightbox(currentImageIndex);
-    }
-    
-    function showNextImage() {
-        currentImageIndex = (currentImageIndex + 1) % imagesArray.length;
-        openLightbox(currentImageIndex);
-    }
-    
-    // Event listeners
-    closeBtn.addEventListener('click', closeLightbox);
-    prevBtn.addEventListener('click', showPrevImage);
-    nextBtn.addEventListener('click', showNextImage);
-    
-    // Cerrar al hacer click fuera de la imagen
-    lightbox.addEventListener('click', function(e) {
-        if (e.target === lightbox) {
-            closeLightbox();
-        }
-    });
-    
-    // Navegación con teclado
-    document.addEventListener('keydown', function(e) {
-        if (!lightbox.classList.contains('active')) return;
-        
-        if (e.key === 'Escape') {
-            closeLightbox();
-        } else if (e.key === 'ArrowLeft') {
-            showPrevImage();
-        } else if (e.key === 'ArrowRight') {
-            showNextImage();
-        }
-    });
-});
-</script>
+  <main id="top">
 
+    <!-- ============ HERO ============ -->
+    <section class="hero theme-dark">
+      <div class="container hero__grid">
+        <div class="hero__copy" data-reveal>
+          <p class="hero__eyebrow">Planificación · Campo · Evidencias · Reportes</p>
+          <h1 class="hero__title">
+            Cada cuadrilla, cada tarea, <span class="hero__accent">cada sol bajo control.</span>
+          </h1>
+          <p class="hero__sub">
+            ElectroSys digitaliza planificación, campo, evidencias y reportes. Menos administración, más margen.
+          </p>
+          <div class="hero__actions">
+            <a class="btn-money" href="#roi">Calcular mi ahorro</a>
+            <a class="btn-ghost" href="#pilares">Ver la plataforma</a>
+          </div>
+          <ul class="kpi-chips">
+            <li class="kpi-chip">
+              <span class="kpi-chip__value" data-count="-32">−32%</span>
+              <span class="kpi-chip__label">tiempo administrativo</span>
+            </li>
+            <li class="kpi-chip">
+              <span class="kpi-chip__value" data-count="18">+18%</span>
+              <span class="kpi-chip__label">tareas ejecutadas</span>
+            </li>
+            <li class="kpi-chip">
+              <span class="kpi-chip__value" data-count="100">100%</span>
+              <span class="kpi-chip__label">evidencias digitales</span>
+            </li>
+          </ul>
+          <p class="note">*ilustrativo</p>
+        </div>
+        <div class="hero__media" data-reveal>
+          <picture>
+            <source type="image/avif" srcset="assets/presentation/opt/1-800.avif 800w, assets/presentation/opt/1-1600.avif 1600w" sizes="(max-width: 1024px) 100vw, 52vw">
+            <source type="image/webp" srcset="assets/presentation/opt/1-800.webp 800w, assets/presentation/opt/1-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 52vw">
+            <img src="assets/presentation/opt/1-1600.webp" alt="Panel de ElectroSys con planificación de cuadrillas y tareas del día" width="1600" height="1064" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA ============ -->
+    <section class="section section--light">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <h2 class="section__title">El papel cuesta más de lo que crees.</h2>
+          <p class="section__lead">Lo que no se registra, se repite. Lo que se pierde, se paga dos veces.</p>
+        </header>
+        <div class="cards cards--3" data-reveal>
+          <article class="card">
+            <p class="card__figure" data-count="12">+12%*</p>
+            <h3 class="card__title">Retrabajos</h3>
+            <p class="card__text">Tareas que se vuelven a hacer porque la información nunca llegó al técnico.</p>
+            <p class="note">*ilustrativo</p>
+          </article>
+          <article class="card">
+            <p class="card__figure" data-count="30">30%*</p>
+            <h3 class="card__title">Evidencias perdidas</h3>
+            <p class="card__text">Fotos y firmas que no aparecen cuando el cliente o la auditoría las pide.</p>
+            <p class="note">*ilustrativo</p>
+          </article>
+          <article class="card">
+            <p class="card__figure" data-count="5">5 días*</p>
+            <h3 class="card__title">Reportes tardíos</h3>
+            <p class="card__text">Cerrar el mes con hojas sueltas y WhatsApp retrasa el cobro y la decisión.</p>
+            <p class="note">*ilustrativo</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 PILARES ============ -->
+    <section class="section section--light" id="pilares">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Cuatro pilares</span>
+          <h2 class="section__title">De la planificación al cobro, sin perder el hilo.</h2>
+        </header>
+
+        <div class="splits">
+          <article class="split" data-reveal>
+            <div class="split__media">
+              <picture>
+                <source type="image/avif" srcset="assets/presentation/opt/1-800.avif 800w, assets/presentation/opt/1-1600.avif 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <source type="image/webp" srcset="assets/presentation/opt/1-800.webp 800w, assets/presentation/opt/1-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <img src="assets/presentation/opt/1-1600.webp" alt="Vista de planificación de cuadrillas, tareas y rutas" width="1600" height="1064" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="split__body">
+              <span class="split__tag">01 · Planificación</span>
+              <h3 class="split__title">Planifica el día en minutos</h3>
+              <p class="split__text">Reparte cuadrillas, tareas y rutas sin hojas de cálculo.</p>
+              <p class="split__result">−30% tiempo de planificación*</p>
+            </div>
+          </article>
+
+          <article class="split" data-reveal>
+            <div class="split__media">
+              <picture>
+                <source type="image/avif" srcset="assets/presentation/opt/2-800.avif 800w, assets/presentation/opt/2-1600.avif 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <source type="image/webp" srcset="assets/presentation/opt/2-800.webp 800w, assets/presentation/opt/2-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <img src="assets/presentation/opt/2-1600.webp" alt="App móvil de ElectroSys mostrando tareas y estado en tiempo real" width="1600" height="1064" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="split__body">
+              <span class="split__tag">02 · Campo</span>
+              <h3 class="split__title">La app que tu técnico sí usa</h3>
+              <p class="split__text">Tareas, GPS y estado en tiempo real, incluso sin señal.</p>
+              <p class="split__result">Offline-first</p>
+            </div>
+          </article>
+
+          <article class="split" data-reveal>
+            <div class="split__media">
+              <picture>
+                <source type="image/avif" srcset="assets/presentation/opt/3-800.avif 800w, assets/presentation/opt/3-1600.avif 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <source type="image/webp" srcset="assets/presentation/opt/3-800.webp 800w, assets/presentation/opt/3-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <img src="assets/presentation/opt/3-1600.webp" alt="Registro de evidencias con fotos, firmas y checklists" width="1600" height="1064" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="split__body">
+              <span class="split__tag">03 · Evidencias</span>
+              <h3 class="split__title">Evidencia que no se pierde</h3>
+              <p class="split__text">Fotos, firmas y checklists con hora y ubicación.</p>
+              <p class="split__result">100% trazabilidad*</p>
+            </div>
+          </article>
+
+          <article class="split" data-reveal>
+            <div class="split__media">
+              <picture>
+                <source type="image/avif" srcset="assets/presentation/opt/4-800.avif 800w, assets/presentation/opt/4-1600.avif 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <source type="image/webp" srcset="assets/presentation/opt/4-800.webp 800w, assets/presentation/opt/4-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 48vw">
+                <img src="assets/presentation/opt/4-1600.webp" alt="Dashboard de reportes y métricas operativas listas para auditar" width="1600" height="1064" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="split__body">
+              <span class="split__tag">04 · Decisiones</span>
+              <h3 class="split__title">Decide con datos, no con memoria</h3>
+              <p class="split__text">Dashboards y reportes listos para cobrar y auditar.</p>
+              <p class="split__result">Reportes en minutos, no días</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROI ============ -->
+    <section class="section section--dark roi" id="roi">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <span class="section__eyebrow">Calculadora</span>
+          <h2 class="section__title">¿Cuánto puedes ganar?</h2>
+          <p class="section__lead">Ajusta tus supuestos y mira el ahorro estimado por administración y retrabajo.</p>
+        </header>
+
+        <div class="roi__grid" data-reveal>
+          <form id="roi-form" class="roi__form" novalidate>
+            <label class="field">
+              <span class="field__label">Técnicos</span>
+              <input type="number" name="tecnicos" value="10" min="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field__label">Tareas por técnico / día</span>
+              <input type="number" name="tareasPorTecnicoDia" value="6" min="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field__label">Días al mes</span>
+              <input type="number" name="diasMes" value="22" min="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field__label">Min. administración / tarea</span>
+              <input type="number" name="minAdminPorTarea" value="8" min="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field__label">Min. retrabajo / tarea</span>
+              <input type="number" name="minRetrabajoPorTarea" value="10" min="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field__label">% de retrabajo</span>
+              <input type="number" name="pctRetrabajo" value="12" min="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field__label">Costo por hora (S/)</span>
+              <input type="number" name="costoHora" value="18" min="0" inputmode="numeric">
+            </label>
+            <button type="submit" class="sr-only">Actualizar cálculo</button>
+          </form>
+
+          <div class="roi__output" aria-live="polite">
+            <p class="roi__output-label">Ahorro estimado</p>
+            <p class="roi__big" id="roi-mes">S/ 0</p>
+            <p class="roi__output-sub">al mes</p>
+            <dl class="roi__stats">
+              <div class="roi__stat">
+                <dt>Tareas / mes</dt>
+                <dd id="roi-tareas">0</dd>
+              </div>
+              <div class="roi__stat">
+                <dt>Horas recuperadas / mes</dt>
+                <dd id="roi-horas">0</dd>
+              </div>
+              <div class="roi__stat">
+                <dt>Ahorro / año</dt>
+                <dd id="roi-anio">S/ 0</dd>
+              </div>
+            </dl>
+            <div class="roi__ranges">
+              <p class="roi__range">
+                <span class="roi__range-label">Conservador</span>
+                <span class="roi__range-value" id="roi-cons">S/ 0</span>
+              </p>
+              <p class="roi__range">
+                <span class="roi__range-label">Optimista</span>
+                <span class="roi__range-value" id="roi-opt">S/ 0</span>
+              </p>
+            </div>
+            <p class="roi__disclaimer">Estimación ilustrativa basada en tus supuestos. No constituye una garantía de resultados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTO EN ACCIÓN ============ -->
+    <section class="section section--light" id="producto">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <span class="section__eyebrow">Producto en acción</span>
+          <h2 class="section__title">Así se ve ElectroSys en la mano de tu técnico.</h2>
+          <p class="section__lead">Toca una pantalla para ampliarla.</p>
+        </header>
+
+        <div class="carousel-container" data-reveal>
+          <button class="carousel-control prev" type="button" aria-label="Pantalla anterior">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="carousel-control next" type="button" aria-label="Pantalla siguiente">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <div class="carousel-track">
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/1-600.avif 600w, assets/movil/opt/1-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/1-600.webp" srcset="assets/movil/opt/1-600.webp 600w, assets/movil/opt/1-1000.webp 1000w" sizes="260px" alt="Pantalla de inicio de la app con resumen del día" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/2-600.avif 600w, assets/movil/opt/2-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/2-600.webp" srcset="assets/movil/opt/2-600.webp 600w, assets/movil/opt/2-1000.webp 1000w" sizes="260px" alt="Listado de tareas asignadas al técnico" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/3-600.avif 600w, assets/movil/opt/3-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/3-600.webp" srcset="assets/movil/opt/3-600.webp 600w, assets/movil/opt/3-1000.webp 1000w" sizes="260px" alt="Mapa con la ubicación GPS de la cuadrilla" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/4-600.avif 600w, assets/movil/opt/4-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/4-600.webp" srcset="assets/movil/opt/4-600.webp 600w, assets/movil/opt/4-1000.webp 1000w" sizes="260px" alt="Detalle de una tarea con checklist y evidencias" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/5-600.avif 600w, assets/movil/opt/5-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/5-600.webp" srcset="assets/movil/opt/5-600.webp 600w, assets/movil/opt/5-1000.webp 1000w" sizes="260px" alt="Captura de fotos como evidencia del trabajo realizado" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/6-600.avif 600w, assets/movil/opt/6-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/6-600.webp" srcset="assets/movil/opt/6-600.webp 600w, assets/movil/opt/6-1000.webp 1000w" sizes="260px" alt="Firma digital del cliente al cerrar la tarea" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/7-600.avif 600w, assets/movil/opt/7-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/7-600.webp" srcset="assets/movil/opt/7-600.webp 600w, assets/movil/opt/7-1000.webp 1000w" sizes="260px" alt="Estado de sincronización offline de la aplicación" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/8-600.avif 600w, assets/movil/opt/8-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/8-600.webp" srcset="assets/movil/opt/8-600.webp 600w, assets/movil/opt/8-1000.webp 1000w" sizes="260px" alt="Notificaciones y avisos de nuevas tareas" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="carousel-slide">
+              <picture>
+                <source type="image/avif" srcset="assets/movil/opt/9-600.avif 600w, assets/movil/opt/9-1000.avif 1000w" sizes="260px">
+                <img src="assets/movil/opt/9-600.webp" srcset="assets/movil/opt/9-600.webp 600w, assets/movil/opt/9-1000.webp 1000w" sizes="260px" alt="Resumen de desempeño del técnico en la app" width="738" height="1540" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+          <div class="carousel-dots" role="group" aria-label="Seleccionar pantalla">
+            <button class="carousel-dot active" type="button" data-slide="0" aria-label="Pantalla 1"></button>
+            <button class="carousel-dot" type="button" data-slide="1" aria-label="Pantalla 2"></button>
+            <button class="carousel-dot" type="button" data-slide="2" aria-label="Pantalla 3"></button>
+            <button class="carousel-dot" type="button" data-slide="3" aria-label="Pantalla 4"></button>
+            <button class="carousel-dot" type="button" data-slide="4" aria-label="Pantalla 5"></button>
+            <button class="carousel-dot" type="button" data-slide="5" aria-label="Pantalla 6"></button>
+            <button class="carousel-dot" type="button" data-slide="6" aria-label="Pantalla 7"></button>
+            <button class="carousel-dot" type="button" data-slide="7" aria-label="Pantalla 8"></button>
+            <button class="carousel-dot" type="button" data-slide="8" aria-label="Pantalla 9"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la pantalla" hidden>
+      <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+      <button class="lightbox-prev" type="button" aria-label="Anterior">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="lightbox-next" type="button" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" src="assets/movil/opt/1-1000.webp" alt="Pantalla ampliada de ElectroSys" width="1000" height="2087">
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ ANTES / DESPUÉS ============ -->
+    <section class="section section--light">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Antes / Después</span>
+          <h2 class="section__title">El mismo trabajo, sin el caos.</h2>
+        </header>
+        <div class="table-wrap" data-reveal>
+          <table class="compare">
+            <caption class="sr-only">Comparación entre operar con papel y WhatsApp versus con ElectroSys</caption>
+            <thead>
+              <tr>
+                <th scope="col">Aspecto</th>
+                <th scope="col">Antes (papel + WhatsApp)</th>
+                <th scope="col">Con ElectroSys</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Planificación</th>
+                <td>Hojas de cálculo y mensajes sueltos</td>
+                <td>Cuadrillas y rutas asignadas en minutos</td>
+              </tr>
+              <tr>
+                <th scope="row">Evidencias</th>
+                <td>Fotos en galerías que nadie encuentra</td>
+                <td>Fotos, firmas y checklists con hora y GPS</td>
+              </tr>
+              <tr>
+                <th scope="row">Reportes</th>
+                <td>Días armando el cierre a mano</td>
+                <td>Dashboards y reportes listos al instante</td>
+              </tr>
+              <tr>
+                <th scope="row">Cobro</th>
+                <td>Facturar tarde por falta de respaldo</td>
+                <td>Cobrar con evidencia y datos a la mano</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRUEBA SOCIAL ============ -->
+    <section class="section section--light">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <span class="section__eyebrow">Resultados</span>
+          <h2 class="section__title">Números que hablan solos.</h2>
+        </header>
+        <div class="metrics" data-reveal>
+          <div class="metric">
+            <span class="metric__value" data-count="-32">−32%</span>
+            <span class="metric__label">menos tiempo administrativo</span>
+          </div>
+          <div class="metric">
+            <span class="metric__value" data-count="18">+18%</span>
+            <span class="metric__label">más tareas ejecutadas</span>
+          </div>
+          <div class="metric">
+            <span class="metric__value" data-count="100">100%</span>
+            <span class="metric__label">evidencias digitales</span>
+          </div>
+        </div>
+        <figure class="testimonial" data-reveal>
+          <blockquote class="testimonial__quote">
+            “Pasamos de días de coordinación a horas de planificación. Las evidencias y los reportes dejaron de ser un dolor de cabeza.”
+          </blockquote>
+          <figcaption class="testimonial__cite">— Testimonio ilustrativo (reemplazar por cliente real)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TECNOLOGÍA / SEGURIDAD ============ -->
+    <section class="section section--dark">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <span class="section__eyebrow">Tecnología</span>
+          <h2 class="section__title">Listo para el campo real.</h2>
+        </header>
+        <div class="cards cards--4" data-reveal>
+          <article class="card card--dark">
+            <h3 class="card__title">Offline-first</h3>
+            <p class="card__text">Trabaja sin señal y sincroniza automáticamente al recuperar red.</p>
+          </article>
+          <article class="card card--dark">
+            <h3 class="card__title">GPS</h3>
+            <p class="card__text">Ubicación y ruta de cada tarea, con hora para validar evidencias.</p>
+          </article>
+          <article class="card card--dark">
+            <h3 class="card__title">Roles y permisos</h3>
+            <p class="card__text">Cada persona ve solo lo que necesita, con control por rol.</p>
+          </article>
+          <article class="card card--dark">
+            <h3 class="card__title">Firebase + Cloudflare</h3>
+            <p class="card__text">Infraestructura administrada, rápida y con respaldo en la nube.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section--light" id="faq">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Preguntas frecuentes</span>
+          <h2 class="section__title">Todo lo que suelen preguntar.</h2>
+        </header>
+        <div class="faq" data-reveal>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-1">
+              ¿Funciona sin internet?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-1" class="faq-answer">
+              Sí. ElectroSys es offline-first: el técnico registra tareas, fotos y firmas sin conexión y todo se sincroniza cuando vuelve la señal.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-2">
+              ¿Cuánto demora implementar?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-2" class="faq-answer">
+              La puesta en marcha base suele tomar pocos días: configuramos cuadrillas, tareas y accesos, y acompañamos la primera semana de uso.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-3">
+              ¿Se integra con mi operación?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-3" class="faq-answer">
+              Adaptamos campos, estados y reportes a tu forma de trabajar. También podemos exportar datos e integrarnos con tus procesos actuales.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-4">
+              ¿Qué necesito para empezar?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-4" class="faq-answer">
+              Solo un navegador y teléfonos Android para los técnicos. Nosotros nos encargamos de la configuración inicial contigo.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-5">
+              ¿Es seguro?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-5" class="faq-answer">
+              Usamos autenticación, roles y permisos, y almacenamiento en infraestructura en la nube con conexiones cifradas.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-6">
+              ¿Cómo calculan el ahorro?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-6" class="faq-answer">
+              Combinamos tus supuestos de volumen, tiempo administrativo, retrabajo y costo por hora. Es una estimación ilustrativa, no una garantía.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="section section--dark cta-final">
+      <div class="container cta-final__inner" data-reveal>
+        <h2 class="section__title">Tu operación puede rendir más.</h2>
+        <p class="section__lead">Agenda una demo y calcula lo que estás dejando sobre la mesa.</p>
+        <div class="cta-final__actions">
+          <a class="btn-primary" href="https://wa.me/51957149996?text=Hola%2C%20quiero%20una%20demo%20de%20ElectroSys" target="_blank" rel="noopener">Agendar demo por WhatsApp</a>
+          <a class="btn-ghost" href="#roi">Calcular mi ahorro</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="assets/logo-192.png" alt="" width="32" height="32">
+        <span>ElectroSys</span>
+      </div>
+      <nav class="site-footer__links" aria-label="Enlaces del pie">
+        <a href="privacy.html">Privacidad</a>
+        <a href="docs.html">Documentación</a>
+        <a href="other.html">Otros</a>
+      </nav>
+      <div class="site-footer__contact">
+        <a href="https://wa.me/51957149996?text=Hola%2C%20quiero%20una%20demo%20de%20ElectroSys" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:blasgn24@gmail.com">blasgn24@gmail.com</a>
+      </div>
+      <p class="site-footer__copy">© 2026 ElectroSys. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA (móvil) -->
+  <div class="sticky-cta">
+    <a class="btn-money" href="#roi">Calcular mi ahorro</a>
+  </div>
+
+  <script type="module" src="js/landing.js"></script>
 </body>
 </html>
