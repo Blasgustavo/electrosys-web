@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calcularRoi } from './roi.mjs';
+import { calcularRoi } from './roi.js';
 
 test('calcula horas y ahorro con supuestos base', () => {
   const r = calcularRoi({
